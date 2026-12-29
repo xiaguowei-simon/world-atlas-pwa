@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>世界图志 · 重定向中</title>
+    <script>
+      (function () {
+        var loc = window.location;
+        var base = loc.pathname.replace(/\/[^/]*$/, '/');
+        var hash = loc.hash || '#/';
+        loc.replace(base + hash);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

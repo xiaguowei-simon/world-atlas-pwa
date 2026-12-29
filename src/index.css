@@ -1,0 +1,221 @@
+@import "tailwindcss";
+@import "flag-icons/css/flag-icons.min.css";
+
+:root {
+  --bg-canvas: #F4F6F8;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EDF1F5;
+  --bg-ocean: #DCE7F1;
+  --bg-ocean-grid: rgba(15, 47, 76, 0.08);
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-glass-strong: rgba(255, 255, 255, 0.90);
+
+  --text-primary: #111822;
+  --text-secondary: #4A5866;
+  --text-muted: #707F8F;
+
+  --brand-ink: #0F2F4C;
+  --accent: #1D6FA5;
+  --accent-strong: #155682;
+  --accent-soft: rgba(29, 111, 165, 0.11);
+
+  --border-hairline: rgba(15, 47, 76, 0.10);
+  --border-strong: rgba(15, 47, 76, 0.18);
+  --rim-light: rgba(255, 255, 255, 0.65);
+
+  --map-land: #FFFFFF;
+  --map-land-stroke: #B4C3D1;
+  --map-nodata: #D8E0E8;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --radius-outer: 20px;
+  --radius-inner: 12px;
+  --shadow-float: 0 8px 28px rgba(15, 47, 76, 0.10), 0 1px 3px rgba(15, 47, 76, 0.06);
+}
+
+html.dark {
+  --bg-canvas: #0B0D11;
+  --bg-surface: #14181F;
+  --bg-subtle: #1B2029;
+  --bg-ocean: #0E141D;
+  --bg-ocean-grid: rgba(148, 179, 207, 0.09);
+  --bg-glass: rgba(20, 24, 31, 0.80);
+  --bg-glass-strong: rgba(20, 24, 31, 0.92);
+
+  --text-primary: #EEF2F6;
+  --text-secondary: #9CA8B6;
+  --text-muted: #707D8C;
+
+  --brand-ink: #D8E7F5;
+  --accent: #5BA4D9;
+  --accent-strong: #7BBCEB;
+  --accent-soft: rgba(91, 164, 217, 0.15);
+
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --rim-light: rgba(255, 255, 255, 0.10);
+
+  --map-land: #1D2430;
+  --map-land-stroke: #323E50;
+  --map-nodata: #1A1F28;
+
+  --shadow-float: 0 12px 34px rgba(0, 0, 0, 0.48), 0 1px 2px rgba(0, 0, 0, 0.30);
+}
+
+html {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-editorial {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, "Times New Roman", serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+button, [role="button"], .tappable {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.pressable {
+  transition: transform 120ms var(--ease-out), background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-surface:hover {
+    background-color: var(--bg-subtle);
+  }
+  .hover-accent:hover {
+    background-color: var(--accent-strong);
+  }
+  .hover-border:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+@media (pointer: coarse) {
+  input, textarea, select {
+    font-size: 16px;
+  }
+}
+
+/* Liquid Glass — strictly for floating chrome / dock / map HUD */
+.chrome-glass {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-float), inset 0 0.5px 0 var(--rim-light);
+}
+
+@supports (backdrop-filter: blur(20px)) {
+  .chrome-glass {
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+  }
+}
+
+.surface-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 0.5px 0 var(--rim-light);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.hairline-r {
+  border-right: 1px solid var(--border-hairline);
+}
+
+.hairline-l {
+  border-left: 1px solid var(--border-hairline);
+}
+
+.scroll-contain {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.safe-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Crisp SVG flag styling */
+.fi {
+  border-radius: 3px;
+  box-shadow: 0 0 0 0.5px rgba(15, 47, 76, 0.16);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Country path crisp transitions */
+.map-country {
+  transition: fill 160ms var(--ease-out), stroke 160ms ease, opacity 160ms ease;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .map-country:hover {
+    filter: brightness(0.93);
+  }
+  html.dark .map-country:hover {
+    filter: brightness(1.18);
+  }
+}
